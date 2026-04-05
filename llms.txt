@@ -1,0 +1,41 @@
+# the_Change - Site Structure for AI Assistants
+
+Base URL: https://tu-usuario.github.io/the_Change/
+
+## Main Sections
+- /content/01-decision-log/ - Architecture decisions and tradeoffs
+- /content/02-exercises/ - Fundamental coding exercises
+- /content/03-practices/ - Applied real-world projects
+- /content/04-challenges/ - Problem-solving case studies
+- /content/05-research/ - Deep technical investigations
+- /content/06-presentations/ - Technical talks and decks
+- /content/07-failures/ - Lessons from mistakes
+
+## Content Types
+- ADR (Architecture Decision Records): /content/01-decision-log/ADR-*.md
+- Templates: /templates/*.md
+- Research Notes: /content/05-research/*/*.md
+- Exercises: /content/02-exercises/*/*.md
+
+## Update Frequency
+- Decision Log: Weekly
+- Exercises: Bi-weekly
+- Research: Monthly
+- Changelog: Every commit
+
+## Content Guidelines
+- All content follows Diátaxis framework
+- Each piece includes: Context, Implementation, Lessons Learned
+- Code examples are anonymized (no proprietary data)
+- Status indicators: 🟢 Published, 🟡 WIP, 🔴 Not Started
+
+## Contact
+- GitHub: https://github.com/TU_USUARIO
+- Email: tu-email@domain.com
+- LinkedIn: https://linkedin.com/in/TU_PERFIL
+
+## Repository Info
+- License: MIT
+- Primary Language: Spanish (ES)
+- Secondary Language: English (EN) - Planned
+- Build Tool: GitHub Pages (Jekyll compatible)

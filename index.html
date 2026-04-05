@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="the_Change - Laboratorio de Evolución Técnica. Documentando el cambio, una decisión a la vez.">
+    <meta name="author" content="Tu Nombre">
+    <title>the_Change | Laboratorio de Evolución Técnica</title>
+    <link rel="stylesheet" href="assets/css/variables.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/dark-mode.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+</head>
+<body>
+    <!-- 🎯 HERO SECTION -->
+    <header class="hero">
+        <nav class="navbar">
+            <div class="logo">
+                <span class="logo-icon">🔄</span>
+                <span class="logo-text">the_Change</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#content">Contenido</a></li>
+                <li><a href="#roadmap">Roadmap</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">🌙</button>
+        </nav>
+
+        <div class="hero-content">
+            <div class="badge">🚀 Building in Public 2026</div>
+            <h1>Documentando el <span class="highlight">Cambio</span>, una decisión a la vez</h1>
+            <p class="tagline">No es un portafolio. Es un laboratorio vivo de ingeniería, errores, aprendizajes y evolución técnica.</p>
+            
+            <div class="cta-buttons">
+                <a href="#content" class="btn btn-primary">Explorar Contenido</a>
+                <a href="https://github.com/TU_USUARIO" class="btn btn-secondary" target="_blank" rel="noopener">Ver GitHub</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="projectCount">0</span>
+                    <span class="stat-label">Proyectos</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="decisionCount">0</span>
+                    <span class="stat-label">Decisiones</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="learningCount">0</span>
+                    <span class="stat-label">Días Aprendiendo</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <span>↓</span>
+            <p>Scroll para explorar</p>
+        </div>
+    </header>
+
+    <!-- 📋 ABOUT SECTION -->
+    <section id="about" class="section">
+        <div class="container">
+            <h2 class="section-title">👋 ¿Qué es the_Change?</h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="card-icon">🧠</div>
+                    <h3>Decisiones Documentadas</h3>
+                    <p>Cada elección técnica tiene un porqué. Aquí encuentras el razonamiento detrás de cada decisión.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">🧪</div>
+                    <h3>Experimentos Reales</h3>
+                    <p>Código que funcionó, código que falló. Todo está aquí para aprender juntos.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">💥</div>
+                    <h3>Errores Honestos</h3>
+                    <p>Un museo de bugs que enseñaron más que cualquier éxito. Transparencia total.</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">📚</div>
+                    <h3>Investigación Continua</h3>
+                    <p>Notas profundas sobre tecnologías que estoy dominando. Recursos curados para ti.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📂 CONTENT NAVIGATION -->
+    <section id="content" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">🗂️ Explora el Contenido</h2>
+            <p class="section-subtitle">Selecciona qué quieres ver. Todo está organizado por tipo de aprendizaje.</p>
+            
+            <div class="content-filter">
+                <button class="filter-btn active" data-filter="all">Todo</button>
+                <button class="filter-btn" data-filter="decision">🧠 Decisiones</button>
+                <button class="filter-btn" data-filter="exercise">💪 Ejercicios</button>
+                <button class="filter-btn" data-filter="practice">🔧 Prácticas</button>
+                <button class="filter-btn" data-filter="challenge">🏆 Retos</button>
+                <button class="filter-btn" data-filter="research">📚 Investigación</button>
+            </div>
+
+            <div class="content-grid" id="contentGrid">
+                <article class="content-card" data-category="decision">
+                    <div class="card-badge badge-decision">Decisión</div>
+                    <div class="card-icon">🧠</div>
+                    <h3>Decision Log</h3>
+                    <p>Architecture Decision Records (ADR). Por qué elegí X tecnología sobre Y.</p>
+                    <div class="card-meta">
+                        <span>📁 01-decision-log/</span>
+                        <span class="status published">🟢 Publicado</span>
+                    </div>
+                    <a href="content/01-decision-log/" class="card-link">Explorar →</a>
+                </article>
+
+                <article class="content-card" data-category="exercise">
+                    <div class="card-badge badge-exercise">Ejercicio</div>
+                    <div class="card-icon">💪</div>
+                    <h3>Ejercicios Prácticos</h3>
+                    <p>Código fundamental. Desde Hello World hasta patrones avanzados.</p>
+                    <div class="card-meta">
+                        <span>📁 02-exercises/</span>
+                        <span class="status published">🟢 Publicado</span>
+                    </div>
+                    <a href="content/02-exercises/" class="card-link">Explorar →</a>
+                </article>
+
+                <article class="content-card" data-category="practice">
+                    <div class="card-badge badge-practice">Práctica</div>
+                    <div class="card-icon">🔧</div>
+                    <h3>Prácticas Aplicadas</h3>
+                    <p>Proyectos reales con contexto empresarial (datos anonimizados).</p>
+                    <div class="card-meta">
+                        <span>📁 03-practices/</span>
+                        <span class="status wip">🟡 En Progreso</span>
+                    </div>
+                    <a href="content/03-practices/" class="card-link">Explorar →</a>
+                </article>
+
+                <article class="content-card" data-category="challenge">
+                    <div class="card-badge badge-challenge">Reto</div>
+                    <div class="card-icon">🏆</div>
+                    <h3>Retos Superados</h3>
+                    <p>Problemas complejos que resolví. Incluye el proceso de debugging.</p>
+                    <div class="card-meta">
+                        <span>📁 04-challenges/</span>
+                        <span class="status published">🟢 Publicado</span>
+                    </div>
+                    <a href="content/04-challenges/" class="card-link">Explorar →</a>
+                </article>
+
+                <article class="content-card" data-category="research">
+                    <div class="card-badge badge-research">Investigación</div>
+                    <div class="card-icon">📚</div>
+                    <h3>Research Notes</h3>
+                    <p>Deep dives en tecnologías: Go, CSS Moderno, Git, Chrome Extensions.</p>
+                    <div class="card-meta">
+                        <span>📁 05-research/</span>
+                        <span class="status published">🟢 Publicado</span>
+                    </div>
+                    <a href="content/05-research/" class="card-link">Explorar →</a>
+                </article>
+
+                <article class="content-card" data-category="practice">
+                    <div class="card-badge badge-practice">Presentación</div>
+                    <div class="card-icon">📊</div>
+                    <h3>Presentaciones</h3>
+                    <p>Decks de charlas técnicas y notas de reuniones importantes.</p>
+                    <div class="card-meta">
+                        <span>📁 06-presentations/</span>
+                        <span class="status wip">🟡 En Progreso</span>
+                    </div>
+                    <a href="content/06-presentations/" class="card-link">Explorar →</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🗺️ ROADMAP SECTION -->
+    <section id="roadmap" class="section">
+        <div class="container">
+            <h2 class="section-title">🗺️ Roadmap 2026</h2>
+            <p class="section-subtitle">Mi ruta de aprendizaje en tiempo real. Construyendo en público.</p>
+            
+            <div class="roadmap-container">
+                <div class="roadmap-item completed">
+                    <div class="roadmap-marker">✓</div>
+                    <div class="roadmap-content">
+                        <h4>Q1 2026 - Fundamentos Sólidos</h4>
+                        <ul>
+                            <li>✅ Git Advanced Workflows</li>
+                            <li>✅ Effective Go - Lectura Completa</li>
+                            <li>✅ Modern CSS Color Systems</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item current">
+                    <div class="roadmap-marker">→</div>
+                    <div class="roadmap-content">
+                        <h4>Q2 2026 - Especialización</h4>
+                        <ul>
+                            <li class="in-progress">🔄 Chrome Extensions Development</li>
+                            <li class="in-progress">🔄 Go Concurrency Patterns</li>
+                            <li class="pending">⏳ First Open Source Contribution</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item pending">
+                    <div class="roadmap-marker">○</div>
+                    <div class="roadmap-content">
+                        <h4>Q3 2026 - Escalamiento</h4>
+                        <ul>
+                            <li>⏳ Build Production API in Go</li>
+                            <li>⏳ CSS Component Library</li>
+                            <li>⏳ Technical Blog (10 posts)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="roadmap-item pending">
+                    <div class="roadmap-marker">○</div>
+                    <div class="roadmap-content">
+                        <h4>Q4 2026 - Consolidación</h4>
+                        <ul>
+                            <li>⏳ Portfolio Website v2.0</li>
+                            <li>⏳ Mentor Other Developers</li>
+                            <li>⏳ Tech Talk at Local Meetup</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="roadmap-legend">
+                <span class="legend-item"><span class="dot completed"></span> Completado</span>
+                <span class="legend-item"><span class="dot current"></span> En Progreso</span>
+                <span class="legend-item"><span class="dot pending"></span> Pendiente</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 📬 CONTACT SECTION -->
+    <section id="contact" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">📬 Conecta Conmigo</h2>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <div class="contact-icon">💼</div>
+                    <h3>LinkedIn</h3>
+                    <p>Conectemos profesionalmente</p>
+                    <a href="https://linkedin.com/in/TU_PERFIL" class="contact-link" target="_blank" rel="noopener">Ver Perfil →</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📧</div>
+                    <h3>Email</h3>
+                    <p>Para colaboraciones o preguntas</p>
+                    <a href="mailto:tu-email@domain.com" class="contact-link">Enviar Email →</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">🐙</div>
+                    <h3>GitHub</h3>
+                    <p>Sigue mi código en tiempo real</p>
+                    <a href="https://github.com/TU_USUARIO" class="contact-link" target="_blank" rel="noopener">Ver Repos →</a>
+                </div>
+                <div class="contact-card">
+                    <div class="contact-icon">📱</div>
+                    <h3>Twitter/X</h3>
+                    <p>Updates diarios de aprendizaje</p>
+                    <a href="https://twitter.com/TU_USUARIO" class="contact-link" target="_blank" rel="noopener">Seguir →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 🦶 FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo-icon">🔄</span>
+                    <span class="logo-text">the_Change</span>
+                    <p>Documentando la evolución de un developer, un commit a la vez.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#content">Contenido</a></li>
+                        <li><a href="#roadmap">Roadmap</a></li>
+                        <li><a href="#contact">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Recursos</h4>
+                    <ul>
+                        <li><a href="content/01-decision-log/">Decision Log</a></li>
+                        <li><a href="content/02-exercises/">Ejercicios</a></li>
+                        <li><a href="content/05-research/">Research</a></li>
+                        <li><a href="CHANGELOG.md">Changelog</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Built with ❤️ using GitHub Pages | © 2026 the_Change</p>
+                <p class="footer-rule">🎯 Regla: "Si me ayudó a mí, puede ayudarte a ti"</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+</body>
+</html>

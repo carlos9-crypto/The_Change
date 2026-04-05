@@ -1,0 +1,29 @@
+# GitHub Pages Configuration
+title: the_Change
+description: Laboratorio de Evolución Técnica - Documentando el cambio, una decisión a la vez
+url: https://tu-usuario.github.io
+baseurl: /the_Change
+
+# Build Settings
+markdown: kramdown
+highlighter: rouge
+
+# Plugins
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+# Exclude
+exclude:
+  - drafts/
+  - scripts/
+  - README.md
+  - LICENSE
+
+# Defaults
+defaults:
+  - scope:
+      path: "content"
+      type: "pages"
+    values:
+      layout: "default"
