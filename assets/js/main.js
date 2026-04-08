@@ -1,26 +1,23 @@
 /* ========================================
-   ⚡ the_Change - Main JavaScript
+   ⚡ the_Change - JavaScript (FINAL v2)
    ======================================== */
 
 // 🌙 Theme Toggle
 const themeToggle = document.getElementById('themeToggle');
 const html = document.documentElement;
 
-// Check for saved theme preference
 const savedTheme = localStorage.getItem('theme') || 'light';
 html.setAttribute('data-theme', savedTheme);
 updateThemeIcon(savedTheme);
 
-if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
-        const currentTheme = html.getAttribute('data-theme');
-        const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-        
-        html.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
-        updateThemeIcon(newTheme);
-    });
-}
+themeToggle?.addEventListener('click', () => {
+    const currentTheme = html.getAttribute('data-theme');
+    const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+    
+    html.setAttribute('data-theme', newTheme);
+    localStorage.setItem('theme', newTheme);
+    updateThemeIcon(newTheme);
+});
 
 function updateThemeIcon(theme) {
     if (themeToggle) {
@@ -28,16 +25,33 @@ function updateThemeIcon(theme) {
     }
 }
 
+// 📝 TYPING EFFECT
+const tagline = document.querySelector('.typing-effect');
+if (tagline) {
+    const text = tagline.getAttribute('data-text');
+    let index = 0;
+    
+    function type() {
+        if (index < text.length) {
+            tagline.textContent += text.charAt(index);
+            index++;
+            setTimeout(type, 50);
+        }
+    }
+    
+    setTimeout(type, 1000);
+}
+
 // 📊 Content Filter
 const filterBtns = document.querySelectorAll('.filter-btn');
 const contentCards = document.querySelectorAll('.content-card');
 
 filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', function() {
         filterBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        this.classList.add('active');
         
-        const filter = btn.getAttribute('data-filter');
+        const filter = this.getAttribute('data-filter');
         
         contentCards.forEach(card => {
             if (filter === 'all' || card.getAttribute('data-category') === filter) {
@@ -50,7 +64,54 @@ filterBtns.forEach(btn => {
     });
 });
 
-// 📈 Animated Counter for Stats
+// 🎠 CARRUSEL HORIZONTAL
+const contentGrid = document.getElementById('contentGrid');
+const carouselPrev = document.getElementById('carouselPrev');
+const carouselNext = document.getElementById('carouselNext');
+
+if (contentGrid && carouselPrev && carouselNext) {
+    let scrollPosition = 0;
+    let autoScroll;
+    const cardWidth = 370; // 350px + 20px gap
+    
+    function startAutoScroll() {
+        autoScroll = setInterval(() => {
+            const maxScroll = contentGrid.scrollWidth - contentGrid.parentElement.clientWidth;
+            if (scrollPosition >= maxScroll) {
+                scrollPosition = 0;
+            } else {
+                scrollPosition += cardWidth;
+            }
+            contentGrid.style.transform = `translateX(-${scrollPosition}px)`;
+        }, 3000);
+    }
+    
+    function stopAutoScroll() {
+        clearInterval(autoScroll);
+    }
+    
+    carouselNext.addEventListener('click', () => {
+        stopAutoScroll();
+        const maxScroll = contentGrid.scrollWidth - contentGrid.parentElement.clientWidth;
+        scrollPosition = Math.min(scrollPosition + cardWidth, maxScroll);
+        contentGrid.style.transform = `translateX(-${scrollPosition}px)`;
+        startAutoScroll();
+    });
+    
+    carouselPrev.addEventListener('click', () => {
+        stopAutoScroll();
+        scrollPosition = Math.max(scrollPosition - cardWidth, 0);
+        contentGrid.style.transform = `translateX(-${scrollPosition}px)`;
+        startAutoScroll();
+    });
+    
+    contentGrid.parentElement.addEventListener('mouseenter', stopAutoScroll);
+    contentGrid.parentElement.addEventListener('mouseleave', startAutoScroll);
+    
+    startAutoScroll();
+}
+
+// 📈 Animated Counter
 function animateCounter(element, target, duration = 2000) {
     if (!element) return;
     
@@ -70,7 +131,6 @@ function animateCounter(element, target, duration = 2000) {
     updateCounter();
 }
 
-// Initialize stats when page loads
 document.addEventListener('DOMContentLoaded', () => {
     const projectCount = document.getElementById('projectCount');
     const decisionCount = document.getElementById('decisionCount');
@@ -81,52 +141,96 @@ document.addEventListener('DOMContentLoaded', () => {
     if (learningCount) animateCounter(learningCount, 365, 1500);
 });
 
-// 📜 Smooth Scroll for Navigation Links
+// 📜 Smooth Scroll
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
         e.preventDefault();
         const target = document.querySelector(this.getAttribute('href'));
         if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
     });
 });
 
-// 🎯 Intersection Observer for Scroll Animations
-const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-};
+// 🎯 Active Nav Link on Scroll
+const sections = document.querySelectorAll('section, header');
+const navLinks = document.querySelectorAll('.nav-link, .navbar-link');
 
-const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.style.opacity = '1';
-            entry.target.style.transform = 'translateY(0)';
+window.addEventListener('scroll', () => {
+    let current = '';
+    
+    sections.forEach(section => {
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.clientHeight;
+        if (scrollY >= sectionTop - 200) {
+            current = section.getAttribute('id');
         }
     });
-}, observerOptions);
-
-document.querySelectorAll('.section').forEach(section => {
-    section.style.opacity = '0';
-    section.style.transform = 'translateY(30px)';
-    section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(section);
+    
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('data-section') === current) {
+            link.classList.add('active');
+        }
+    });
 });
 
-// ⌨️ Keyboard Navigation Support
+// 🎴 CARD TILT EFFECT 3D
+const tiltCards = document.querySelectorAll('.card-tilt');
+
+tiltCards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+        
+        const rotateX = (y - centerY) / 10;
+        const rotateY = (centerX - x) / 10;
+        
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+    });
+    
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+    });
+});
+
+// 💥 Click Effect en Todos los Botones
+const allButtons = document.querySelectorAll('.btn, .filter-btn, .nav-link, .card-link, .contact-card');
+
+allButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+        const effect = this.querySelector('.btn-click-effect') || this.querySelector('.nav-click-effect');
+        
+        if (effect) {
+            effect.style.width = '0';
+            effect.style.height = '0';
+            
+            setTimeout(() => {
+                effect.style.width = '300px';
+                effect.style.height = '300px';
+            }, 10);
+            
+            setTimeout(() => {
+                effect.style.width = '0';
+                effect.style.height = '0';
+            }, 600);
+        }
+    });
+});
+
+// ⌨️ Keyboard Support
 document.addEventListener('keydown', (e) => {
     if (e.key === 't' || e.key === 'T') {
         themeToggle?.click();
     }
-    
     if (e.key === 'h' || e.key === 'H') {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 });
 
 console.log('🚀 the_Change loaded successfully!');
-console.log('💡 Tip: Press "T" to toggle theme, "H" to go home');
+console.log('💡 Tips: "T" = Tema, "H" = Home');
