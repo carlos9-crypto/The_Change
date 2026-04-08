@@ -12,7 +12,7 @@ time: [Estimated time to complete]
 ¿Qué aprenderás con este ejercicio?
 
 ## 📋 Requisitos Previos
-- [Requisito 1]
+- [Requisito 1]sss
 - [Requisito 2]
 
 ## 🛠️ Setup

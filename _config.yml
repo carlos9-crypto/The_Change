@@ -1,29 +1,26 @@
 # GitHub Pages Configuration
 title: the_Change
-description: Laboratorio de Evolución Técnica - Documentando el cambio, una decisión a la vez
-url: https://tu-usuario.github.io
-baseurl: /the_Change
+description: Laboratorio de Evolución Técnica
+url: https://carlos9-crypto.github.io
+baseurl: /The_Change
 
-# Build Settings
 markdown: kramdown
 highlighter: rouge
 
-# Plugins
-plugins:
-  - jekyll-seo-tag
-  - jekyll-sitemap
-
-# Exclude
+# ⚠️ EXCLUIR templates para que no causen error
 exclude:
   - drafts/
+  - templates/
   - scripts/
+  - node_modules/
+  - vendor/
+  - Gemfile
+  - Gemfile.lock
   - README.md
   - LICENSE
+  - CONTRIBUTING.md
+  - CODE_OF_CONDUCT.md
+  - GOVERNANCE.md
+  - .gitignore
 
-# Defaults
-defaults:
-  - scope:
-      path: "content"
-      type: "pages"
-    values:
-      layout: "default"
+plugins: []
